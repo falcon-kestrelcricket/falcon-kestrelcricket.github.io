@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PesoPlus MX — Compra con Cashback y Haz Crecer tu Dinero</title>
+  <style>
+    :root {
+      --navy-deep: #0B192C;
+      --navy-card: #122642;
+      --blue-brand: #1E40AF;
+      --green-yield: #00B86B;
+      --green-soft: #E6F8F0;
+      --gold-accent: #F59E0B;
+      --bg-page: #F3F5F9;
+      --text-dark: #111827;
+      --text-muted: #6B7280;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      padding-bottom: 86px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 107, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 184, 107, 0); }
+    }
+
+    @keyframes slideBar {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.18); }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.18);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--green-yield), #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+      animation: floatCoin 2.8s ease-in-out infinite;
+    }
+
+    .mx-flag-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 9px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #A7F3D0;
+    }
+
+    .header-btn {
+      background: var(--green-yield);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .search-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .search-badge {
+      background: var(--green-soft);
+      color: #047857;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* Dual Hero Banner (E-commerce + Yield) */
+    .hero {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, #152E52 72%, var(--bg-page) 100%);
+      padding: 14px 16px 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #162E52 0%, #0E1F38 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px 16px;
+      color: var(--white);
+      box-shadow: 0 12px 26px rgba(11, 25, 44, 0.25);
+    }
+
+    .dual-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-green {
+      background: rgba(0, 184, 107, 0.2);
+      border: 1px solid var(--green-yield);
+      color: #6EE7B7;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--gold-accent);
+      color: #FCD34D;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .hero-title {
+      font-size: 21px;
+      line-height: 1.24;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: #34D399;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .dual-metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-box small {
+      display: block;
+      font-size: 10px;
+      color: #94A3B8;
+      margin-bottom: 3px;
+    }
+
+    .metric-box strong {
+      font-size: 16px;
+      color: #FCD34D;
+      display: block;
+    }
+
+    .metric-box.yield strong {
+      color: #34D399;
+    }
+
+    .cta-main {
+      width: 100%;
+      background: linear-gradient(90deg, #00B86B, #10B981);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: pulseGreen 2.2s infinite;
+    }
+
+    .cta-main:active {
+      transform: scale(0.99);
+    }
+
+    /* Animated Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 4px 16px 14px;
+    }
+
+    .pillar {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .pillar svg {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+    }
+
+    .bar-anim {
+      transform-origin: bottom;
+      animation: slideBar 1.8s ease-in-out infinite;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-dark);
+    }
+
+    .pillar span {
+      font-size: 10px;
+      color: var(--green-yield);
+      font-weight: 700;
+    }
+
+    /* Section Wrapper */
+    .section {
+      padding: 0 16px 16px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .section-head span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue-brand);
+      cursor: pointer;
+    }
+
+    /* Interactive Yield Simulator Card */
+    .sim-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.06);
+      border: 1px solid #E5E7EB;
+    }
+
+    .sim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .sim-top label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sim-amount {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy-deep);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green-yield);
+      margin: 8px 0 14px;
+      cursor: pointer;
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--green-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .sim-res-item small {
+      display: block;
+      font-size: 10.5px;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .sim-res-item strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: #047857;
+    }
+
+    .sim-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Product + Cashback Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .prod-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-img {
+      height: 122px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .prod-img svg {
+      width: 60px;
+      height: 60px;
+      animation: floatCoin 3.2s ease-in-out infinite;
+    }
+
+    .cb-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--navy-deep);
+      color: #34D399;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .prod-body {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prod-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .prod-msi {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-yield);
+      margin: 2px 0 4px;
+    }
+
+    .cashback-earn {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 5px;
+      width: fit-content;
+      margin-bottom: 6px;
+    }
+
+    .prod-name {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Local Payment & Trust */
+    .trust-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .pay-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pay-pill {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: var(--navy-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 11.5px;
+    }
+
+    /* Sticky Footer */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid #E5E7EB;
+      padding: 10px 16px;
+      z-index: 99;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy-deep);
+    }
+
+    .sticky-info span {
+      font-size: 11px;
+      color: var(--green-yield);
+      font-weight: 700;
+    }
+
+    .sticky-btn {
+      background: var(--navy-deep);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Android APK Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.72);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 16px;
+      color: var(--navy-deep);
+    }
+
+    .close-btn {
+      background: #F3F4F6;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .step-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--green-yield);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo-wrap">
+          <div class="logo-icon">$+</div>
+          <span>PesoPlus MX</span>
+        </div>
+        <span class="mx-flag-pill">🇲🇽 SPEI 24/7</span>
+        <button class="header-btn" onclick="openInstallModal()">Descargar App</button>
+      </div>
+      <div class="search-box" onclick="openInstallModal()">
+        <span>🔍 Celulares, pantallas, hogar con Cashback...</span>
+        <span class="search-badge">+10% Cashback</span>
+      </div>
+    </header>
+
+    <!-- Dual Value Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="dual-tags">
+          <span class="tag-gold">🛍️ TIENDA + CASHBACK</span>
+          <span class="tag-green">📈 RENDIMIENTO DIARIO</span>
+        </div>
+
+        <h1 class="hero-title">Compra con <span>Cashback</span> y haz que tu saldo crezca todos los días</h1>
+        <p class="hero-sub">Tu cuenta digital en México: paga a 12 MSI, recibe reembolsos en efectivo y genera rendimientos diarios sin plazos forzosos.</p>
+
+        <div class="dual-metric-grid">
+          <div class="metric-box">
+            <small>BONO PRIMERA COMPRA</small>
+            <strong>$500 MXN</strong>
+          </div>
+          <div class="metric-box yield">
+            <small>RENDIMIENTO ANUAL EST.</small>
+            <strong>Hasta 13.5%</strong>
+          </div>
+        </div>
+
+        <button class="cta-main" onclick="openInstallModal()">
+          <span>📲 Descargar App y Activar $500 MXN</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Animated Trust Pillars -->
+    <div class="pillars">
+      <div class="pillar">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="5" y="18" width="4" height="9" rx="1.5" fill="#00B86B" class="bar-anim"/>
+          <rect x="13" y="12" width="4" height="15" rx="1.5" fill="#0B192C" class="bar-anim"/>
+          <rect x="21" y="6" width="4" height="21" rx="1.5" fill="#00B86B" class="bar-anim"/>
+        </svg>
+        <strong>Rendimiento</strong>
+        <span>Abono diario</span>
+      </div>
+
+      <div class="pillar">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="11" stroke="#F59E0B" stroke-width="2.5"/>
+          <text x="16" y="20" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="900">%</text>
+        </svg>
+        <strong>Cashback MXN</strong>
+        <span>Directo a saldo</span>
+      </div>
+
+      <div class="pillar">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 4L26 8V15.5C26 21.5 21.7 26.5 16 28C10.3 26.5 6 21.5 6 15.5V8L16 4Z" stroke="#0B192C" stroke-width="2.2"/>
+          <path d="M12 16L14.8 18.8L20.5 13" stroke="#00B86B" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <strong>SPEI &amp; OXXO</strong>
+        <span>Disponibilidad 24/7</span>
+      </div>
+    </div>
+
+    <!-- Interactive Yield Simulator -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Simula tu ganancia en pesos 📈</h2>
+        <span>Liquidez 24/7</span>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-top">
+          <label for="depositSlider">Tu saldo en PesoPlus:</label>
+          <span class="sim-amount" id="depositLabel">$15,000 MXN</span>
+        </div>
+
+        <input type="range" id="depositSlider" min="1000" max="100000" step="1000" value="15000" oninput="updateYield(this.value)" />
+
+        <div class="sim-results">
+          <div class="sim-res-item">
+            <small>Ganancia est. en 30 días</small>
+            <strong id="monthlyGain">+$166 MXN</strong>
+          </div>
+          <div class="sim-res-item">
+            <small>Ganancia est. en 1 año</small>
+            <strong id="yearlyGain">+$2,025 MXN</strong>
+          </div>
+        </div>
+
+        <div class="sim-note">
+          <span>*Cálculo estimado con tasa anual del 13.5%</span>
+          <span style="color:#00B86B; font-weight:700;">Sin comisiones</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-commerce + Cashback Products -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Ofertas con Cashback 🔥</h2>
+        <span onclick="openInstallModal()">Ver tienda &gt;</span>
+      </div>
+
+      <div class="product-grid">
+        <div class="prod-card" onclick="openInstallModal()">
+          <div class="prod-img">
+            <span class="cb-badge">+10% Cashback</span>
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="20" y="8" width="24" height="48" rx="4" fill="#1E293B" stroke="#0B192C" stroke-width="2"/>
+              <circle cx="32" cy="50" r="2" fill="#94A3B8"/>
+              <rect x="23" y="13" width="18" height="33" rx="2" fill="#38BDF8"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <div>
+              <div class="prod-price">$8,499 MXN</div>
+              <div class="prod-msi">12x $708 sin intereses</div>
+              <div class="cashback-earn">💰 Recibes $850 MXN</div>
+            </div>
+            <div class="prod-name">Smartphone 5G 256GB Cámara 108MP Liberado</div>
+          </div>
+        </div>
+
+        <div class="prod-card" onclick="openInstallModal()">
+          <div class="prod-img">
+            <span class="cb-badge">+12% Cashback</span>
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="14" width="44" height="28" rx="3" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+              <path d="M26 42L24 50H40L38 42" stroke="#0B192C" stroke-width="2.5"/>
+              <rect x="14" y="18" width="36" height="20" fill="#10B981"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <div>
+              <div class="prod-price">$6,290 MXN</div>
+              <div class="prod-msi">12x $524 sin intereses</div>
+              <div class="cashback-earn">💰 Recibes $755 MXN</div>
+            </div>
+            <div class="prod-name">Smart TV 55" 4K UHD HDR Control por Voz</div>
+          </div>
+        </div>
+
+        <div class="prod-card" onclick="openInstallModal()">
+          <div class="prod-img">
+            <span class="cb-badge">+15% Cashback</span>
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="18" y="14" width="28" height="36" rx="8" fill="#1E293B"/>
+              <rect x="22" y="28" width="20" height="16" rx="4" fill="#F59E0B"/>
+              <circle cx="32" cy="21" r="3" fill="#34D399"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <div>
+              <div class="prod-price">$1,790 MXN</div>
+              <div class="prod-msi">6x $298 sin intereses</div>
+              <div class="cashback-earn">💰 Recibes $268 MXN</div>
+            </div>
+            <div class="prod-name">Freidora de Aire Digital 6L Panel Táctil</div>
+          </div>
+        </div>
+
+        <div class="prod-card" onclick="openInstallModal()">
+          <div class="prod-img">
+            <span class="cb-badge">+10% Cashback</span>
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M18 34C18 24 24 18 32 18C40 18 46 24 46 34" stroke="#0B192C" stroke-width="4" stroke-linecap="round"/>
+              <rect x="14" y="32" width="8" height="14" rx="4" fill="#00B86B"/>
+              <rect x="42" y="32" width="8" height="14" rx="4" fill="#00B86B"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <div>
+              <div class="prod-price">$1,150 MXN</div>
+              <div class="prod-msi">Envío Gratis Full</div>
+              <div class="cashback-earn">💰 Recibes $115 MXN</div>
+            </div>
+            <div class="prod-name">Audífonos Bluetooth Cancelación de Ruido</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Mexican Payment Methods & Verified Trust -->
+    <section class="section">
+      <div class="trust-card">
+        <strong style="font-size: 14px; color: var(--navy-deep);">Depósitos, compras y retiros en México</strong>
+        <div class="pay-pills">
+          <span class="pay-pill">⚡ Transferencia SPEI</span>
+          <span class="pay-pill">🏪 Depósito OXXO</span>
+          <span class="pay-pill">💳 12 MSI Tarjetas</span>
+          <span class="pay-pill">🏦 Cuenta CLABE</span>
+        </div>
+
+        <div class="review-row">
+          <span><strong>Carlos M.</strong> • CDMX • ★★★★★</span>
+          <span style="color:#00B86B; font-weight:700;">+$1,420 MXN ganados</span>
+        </div>
+        <div class="review-row">
+          <span><strong>Fernanda G.</strong> • Monterrey • ★★★★★</span>
+          <span style="color:#00B86B; font-weight:700;">Cashback al instante</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-footer">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong>PesoPlus México • 4.9 ★</strong>
+        <span>$500 MXN bono + Rendimiento diario</span>
+      </div>
+      <button class="sticky-btn" onclick="openInstallModal()">Instalar App</button>
+    </div>
+  </div>
+
+  <!-- Android APK Installation Guide Modal -->
+  <div class="modal-overlay" id="installModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🇲🇽 Instalando PesoPlus MX (Android)</h3>
+        <button class="close-btn" onclick="closeInstallModal()">✕</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-muted);">
+        Tu bono de <strong>$500 MXN</strong> y tu cuenta con rendimiento están listos. Completa estos 2 pasos:
+      </p>
+      <div class="step-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <p>Aceptar descarga del archivo APK oficial</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <p>Activar "Permitir de esta fuente" e instalar</p>
+        </div>
+      </div>
+      <button class="cta-main" onclick="triggerApkDownload()">
+        <span>⬇️ Descargar APK Ahora (17.8 MB)</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your actual Mexico Android APK download URL
+    const APK_DOWNLOAD_URL = "https://tu-dominio.com/app/PesoPlus_MX_v2.1.apk";
+
+    function updateYield(val) {
+      const amount = Number(val);
+      const annualRate = 0.135;
+      const yearly = Math.round(amount * annualRate);
+      const monthly = Math.round(yearly / 12);
+
+      document.getElementById("depositLabel").textContent = "$" + amount.toLocaleString("es-MX") + " MXN";
+      document.getElementById("monthlyGain").textContent = "+$" + monthly.toLocaleString("es-MX") + " MXN";
+      document.getElementById("yearlyGain").textContent = "+$" + yearly.toLocaleString("es-MX") + " MXN";
+    }
+
+    function openInstallModal() {
+      document.getElementById("installModal").classList.add("active");
+    }
+
+    function closeInstallModal() {
+      document.getElementById("installModal").classList.remove("active");
+    }
+
+    function triggerApkDownload() {
+      window.location.href = APK_DOWNLOAD_URL;
+    }
+  </script>
+</body>
+</html>
